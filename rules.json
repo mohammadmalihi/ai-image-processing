@@ -1,0 +1,98 @@
+{
+  "project": {
+    "language": "python",
+    "minPythonVersion": "3.10",
+    "entryPoints": {
+      "cli": "ai_image_processing_lab/cli.py"
+    }
+  },
+  "codeStyle": {
+    "maxLineLength": 100,
+    "indent": 4,
+    "naming": {
+      "modules": "snake_case",
+      "functions": "snake_case",
+      "classes": "PascalCase",
+      "variables": "snake_case"
+    }
+  },
+  "imageProcessing": {
+    "supportedFormats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "bmp"
+    ],
+    "colorSpaces": [
+      "RGB",
+      "BGR",
+      "GRAY"
+    ],
+    "defaultColorSpace": "BGR",
+    "maxImageSize": [
+      4096,
+      4096
+    ],
+    "borderMode": "reflect",
+    "interpolation": {
+      "resize": "linear",
+      "rotate": "cubic"
+    }
+  },
+  "cli": {
+    "input": {
+      "required": [
+        "--input"
+      ],
+      "optional": [
+        "--output",
+        "--algorithm",
+        "--config"
+      ]
+    },
+    "algorithms": [
+      "grayscale",
+      "gaussian_blur",
+      "median_blur",
+      "sharpen",
+      "hist_equalization",
+      "canny_edges",
+      "sobel_edges",
+      "threshold_binary",
+      "rotate",
+      "resize"
+    ]
+  },
+  "search": {
+    "minSimilarityScore": 0.35,
+    "maxResults": 12
+  },
+  "instagram": {
+    "recentPostsLimit": 10,
+    "graphApiBaseUrl": "https://graph.instagram.com",
+    "accessToken": ""
+  },
+  "fashion": {
+    "categories": [
+      "hoodie",
+      "sweatshirt",
+      "t-shirt",
+      "long sleeve shirt",
+      "crop top",
+      "blouse",
+      "pants",
+      "jeans",
+      "shorts",
+      "skirt",
+      "dress",
+      "coat",
+      "jacket",
+      "scarf",
+      "hat",
+      "gloves",
+      "underwear",
+      "bra",
+      "leggings"
+    ]
+  }
+}

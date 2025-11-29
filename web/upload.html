@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Image</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e5e7eb; }
+    .card { max-width: 480px; margin: 0 auto; padding: 1.5rem; border-radius: 0.75rem; background: #111827; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .title { font-size: 1.25rem; margin-bottom: 1rem; }
+    .preview { margin-top: 1rem; display: none; }
+    img { max-width: 100%; border-radius: 0.5rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 999px; border: none; background: #3b82f6; color: white; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 0.75rem; font-size: 0.875rem; }
+    .status.error { color: #f97373; }
+    .status.success { color: #4ade80; }
+    input[type="file"] { margin-top: 0.5rem; }
+    a { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Upload image to database</div>
+    <input id="fileInput" type="file" accept="image/*" />
+    <button id="uploadBtn" disabled>Upload</button>
+    <div id="status" class="status"></div>
+    <div id="preview" class="preview">
+      <div>Uploaded image:</div>
+      <img id="previewImg" alt="preview" />
+      <div style="margin-top:0.5rem;font-size:0.8rem;">
+        ID: <span id="imageId"></span><br />
+        URL: <a id="imageUrl" href="#" target="_blank"></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:8000";
+    const fileInput = document.getElementById("fileInput");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const statusEl = document.getElementById("status");
+    const preview = document.getElementById("preview");
+    const previewImg = document.getElementById("previewImg");
+    const imageIdEl = document.getElementById("imageId");
+    const imageUrlEl = document.getElementById("imageUrl");
+
+    fileInput.addEventListener("change", () => {
+      uploadBtn.disabled = !fileInput.files.length;
+      statusEl.textContent = "";
+      statusEl.className = "status";
+      preview.style.display = "none";
+    });
+
+    uploadBtn.addEventListener("click", async () => {
+      if (!fileInput.files.length) return;
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append("file", file);
+
+      uploadBtn.disabled = true;
+      statusEl.textContent = "Uploading...";
+      statusEl.className = "status";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/images`, {
+          method: "POST",
+          body: formData
+        });
+        if (!res.ok) throw new Error("Upload failed");
+        const data = await res.json();
+        statusEl.textContent = "Uploaded successfully.";
+        statusEl.className = "status success";
+
+        const fullUrl = `${API_BASE}${data.url}`;
+        previewImg.src = fullUrl;
+        preview.style.display = "block";
+        imageIdEl.textContent = data.id;
+        imageUrlEl.textContent = fullUrl;
+        imageUrlEl.href = fullUrl;
+      } catch (err) {
+        statusEl.textContent = "Error: " + err.message;
+        statusEl.className = "status error";
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
+

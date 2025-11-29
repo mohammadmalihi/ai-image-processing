@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai_image_processing_lab"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26.0",
+  "opencv-python>=4.10.0",
+  "Pillow>=10.0.0",
+  "scikit-image>=0.24.0",
+  "click>=8.1.0",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "torch>=2.1.0",
+  "torchvision>=0.16.0",
+  "transformers>=4.40.0",
+  "requests>=2.32.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+ai-img = "ai_image_processing_lab.cli:main"
+
+
+
+
